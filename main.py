@@ -5,9 +5,18 @@ import smtplib
 from email.message import EmailMessage
 from halo import Halo
 import time
+import sys
 
-with open("config.json", "r") as f:
-    config = json.load(f)
+try:
+    with open("config.json", "r") as f:
+        config = json.load(f)
+except FileNotFoundError:
+    print("Error: 'config.json' not found.")
+    print("Please create the 'config.json' file as described in the README.")
+    sys.exit(1)
+except json.JSONDecodeError:
+    print("Error: 'config.json' is not a valid JSON file.")
+    sys.exit(1)
 
 
 
